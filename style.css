@@ -1,0 +1,874 @@
+/* ============================
+   CSS Reset & Base
+   ============================ */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --pink-light: #ffe4f0;
+    --pink: #ff85a2;
+    --pink-deep: #ff5580;
+    --pink-dark: #d63384;
+    --lavender: #e8d5f5;
+    --lavender-deep: #c9a5e8;
+    --peach: #ffd5c2;
+    --peach-deep: #ffb088;
+    --cream: #fff8f0;
+    --bg-gradient: linear-gradient(135deg, #fff0f5 0%, #fce4ec 25%, #f3e5f5 50%, #ede7f6 75%, #e8eaf6 100%);
+    --card-bg: rgba(255, 255, 255, 0.75);
+    --card-shadow: 0 8px 32px rgba(255, 105, 135, 0.15);
+    --card-shadow-hover: 0 16px 48px rgba(255, 105, 135, 0.25);
+    --text-dark: #4a3347;
+    --text-light: #7d6079;
+    --font-primary: 'Quicksand', sans-serif;
+    --font-script: 'Sacramento', cursive;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-primary);
+    background: var(--bg-gradient);
+    color: var(--text-dark);
+    overflow-x: hidden;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* ============================
+   Floating Hearts Background
+   ============================ */
+.hearts-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.floating-heart {
+    position: absolute;
+    bottom: -50px;
+    font-size: 1.5rem;
+    animation: floatUp linear infinite;
+    opacity: 0.4;
+    filter: drop-shadow(0 0 4px rgba(255, 105, 135, 0.3));
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg) scale(1);
+        opacity: 0.4;
+    }
+    50% {
+        opacity: 0.7;
+    }
+    100% {
+        transform: translateY(-110vh) rotate(360deg) scale(0.5);
+        opacity: 0;
+    }
+}
+
+/* ============================
+   Sparkles
+   ============================ */
+.sparkles-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.sparkle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: var(--pink);
+    border-radius: 50%;
+    animation: sparkle 2s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+    0%, 100% {
+        opacity: 0;
+        transform: scale(0);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ============================
+   Hero Section
+   ============================ */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+    padding: 2rem;
+}
+
+.greeting-badge {
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 0.6rem 1.5rem;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-light);
+    border: 1px solid rgba(255, 133, 162, 0.25);
+    margin-bottom: 2rem;
+    animation: fadeInDown 0.8s ease-out;
+    box-shadow: 0 4px 15px rgba(255, 105, 135, 0.1);
+}
+
+/* ============================
+   Sad Face
+   ============================ */
+.sad-face {
+    margin-bottom: 2rem;
+    animation: fadeInDown 1s ease-out;
+}
+
+.face-circle {
+    width: 140px;
+    height: 140px;
+    background: linear-gradient(145deg, #ffe082, #ffcc02);
+    border-radius: 50%;
+    position: relative;
+    box-shadow: 
+        0 8px 30px rgba(255, 204, 2, 0.35),
+        inset 0 -4px 8px rgba(0, 0, 0, 0.05);
+    animation: wobble 3s ease-in-out infinite;
+}
+
+@keyframes wobble {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
+}
+
+.eye {
+    position: absolute;
+    top: 40px;
+    width: 22px;
+    height: 28px;
+    background: #3d2c1e;
+    border-radius: 50%;
+    overflow: visible;
+}
+
+.left-eye { left: 35px; }
+.right-eye { right: 35px; }
+
+.pupil {
+    width: 10px;
+    height: 10px;
+    background: #1a1a1a;
+    border-radius: 50%;
+    position: absolute;
+    top: 8px;
+    left: 6px;
+    animation: lookAround 4s ease-in-out infinite;
+}
+
+.pupil::after {
+    content: '';
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: white;
+    border-radius: 50%;
+    top: 1px;
+    right: 1px;
+}
+
+@keyframes lookAround {
+    0%, 100% { transform: translate(0, 0); }
+    25% { transform: translate(-2px, -1px); }
+    50% { transform: translate(2px, 0); }
+    75% { transform: translate(-1px, 1px); }
+}
+
+.tear {
+    position: absolute;
+    bottom: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 14px;
+    background: rgba(100, 181, 246, 0.8);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    animation: tearDrop 2.5s ease-in-out infinite;
+}
+
+.right-eye .tear {
+    animation-delay: 1.2s;
+}
+
+@keyframes tearDrop {
+    0% {
+        opacity: 0;
+        transform: translateX(-50%) translateY(0) scale(0.5);
+    }
+    30% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(-50%) translateY(30px) scale(0.3);
+    }
+}
+
+.sad-mouth {
+    position: absolute;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 35px;
+    height: 18px;
+    border: 3px solid #3d2c1e;
+    border-top: none;
+    border-radius: 0 0 50% 50%;
+    transform: translateX(-50%) scaleY(-1);
+    animation: mouthWobble 3s ease-in-out infinite;
+}
+
+@keyframes mouthWobble {
+    0%, 100% { width: 35px; }
+    50% { width: 30px; }
+}
+
+.blush {
+    position: absolute;
+    bottom: 32px;
+    width: 22px;
+    height: 14px;
+    background: rgba(255, 133, 162, 0.45);
+    border-radius: 50%;
+    animation: blushPulse 2s ease-in-out infinite;
+}
+
+.left-blush { left: 18px; }
+.right-blush { right: 18px; }
+
+@keyframes blushPulse {
+    0%, 100% { opacity: 0.45; }
+    50% { opacity: 0.7; }
+}
+
+/* ============================
+   Typography
+   ============================ */
+.title {
+    font-family: var(--font-script);
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    color: var(--pink-deep);
+    text-shadow: 0 2px 10px rgba(255, 85, 128, 0.2);
+    animation: fadeInUp 1.2s ease-out;
+    text-align: center;
+}
+
+.random-message {
+    font-size: 1.15rem;
+    color: var(--text-light);
+    margin-top: 0.5rem;
+    animation: fadeInUp 1.4s ease-out;
+    font-weight: 500;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: var(--text-light);
+    margin-top: 1rem;
+    animation: fadeInUp 1.6s ease-out;
+    font-weight: 500;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================
+   Scroll Indicator
+   ============================ */
+.scroll-indicator {
+    position: absolute;
+    bottom: 2rem;
+    animation: bounce 2s ease-in-out infinite;
+}
+
+.scroll-arrow {
+    width: 28px;
+    height: 28px;
+    border-right: 3px solid var(--pink);
+    border-bottom: 3px solid var(--pink);
+    transform: rotate(45deg);
+    opacity: 0.6;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(12px); }
+}
+
+/* ============================
+   Message Section
+   ============================ */
+.message-section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 2rem;
+    position: relative;
+    z-index: 2;
+}
+
+.message-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 24px;
+    padding: 3rem 2.5rem;
+    max-width: 580px;
+    width: 100%;
+    position: relative;
+    border: 1px solid rgba(255, 133, 162, 0.2);
+    box-shadow: var(--card-shadow);
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+    transition: opacity 0.8s ease, transform 0.8s ease, box-shadow 0.3s ease;
+}
+
+.message-card.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.message-card:hover {
+    box-shadow: var(--card-shadow-hover);
+}
+
+.card-decoration {
+    position: absolute;
+    font-size: 1.5rem;
+    color: var(--pink);
+    opacity: 0.5;
+    animation: spinSlow 8s linear infinite;
+}
+
+.top-left { top: 12px; left: 16px; }
+.top-right { top: 12px; right: 16px; transform: scaleX(-1); }
+.bottom-left { bottom: 12px; left: 16px; }
+.bottom-right { bottom: 12px; right: 16px; transform: scaleX(-1); }
+
+@keyframes spinSlow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.date-stamp {
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--pink);
+    font-weight: 600;
+    margin-bottom: 1rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.message-title {
+    font-family: var(--font-script);
+    font-size: 2.5rem;
+    color: var(--pink-deep);
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.letter-content p {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--text-dark);
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.signature {
+    font-family: var(--font-script);
+    font-size: 1.8rem;
+    color: var(--pink-deep);
+    margin-top: 1.5rem !important;
+}
+
+/* ============================
+   Reasons Section
+   ============================ */
+.reasons-section {
+    padding: 5rem 2rem;
+    position: relative;
+    z-index: 2;
+}
+
+.reasons-title {
+    font-family: var(--font-script);
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    color: var(--pink-deep);
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.reasons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1.5rem;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.reason-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 20px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    border: 1px solid rgba(255, 133, 162, 0.15);
+    box-shadow: var(--card-shadow);
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition-delay: var(--delay);
+    cursor: default;
+}
+
+.reason-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reason-card:hover {
+    transform: translateY(-8px) scale(1.04);
+    box-shadow: var(--card-shadow-hover);
+    border-color: rgba(255, 133, 162, 0.35);
+}
+
+.reason-emoji {
+    font-size: 2.8rem;
+    margin-bottom: 0.8rem;
+    animation: gentleBounce 2s ease-in-out infinite;
+    animation-delay: var(--delay);
+}
+
+@keyframes gentleBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+.reason-card p {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+/* ============================
+   Promise Section
+   ============================ */
+.promise-section {
+    padding: 5rem 2rem;
+    position: relative;
+    z-index: 2;
+}
+
+.promise-wrapper {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.pinky-promise {
+    font-size: 4rem;
+    animation: swing 2s ease-in-out infinite;
+    display: inline-block;
+}
+
+@keyframes swing {
+    0%, 100% { transform: rotate(-10deg); }
+    50% { transform: rotate(10deg); }
+}
+
+.promise-title {
+    font-family: var(--font-script);
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    color: var(--pink-deep);
+    margin: 1rem 0 2rem;
+}
+
+.promise-list {
+    list-style: none;
+    text-align: left;
+}
+
+.promise-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 16px;
+    margin-bottom: 0.8rem;
+    border: 1px solid rgba(255, 133, 162, 0.12);
+    box-shadow: 0 4px 15px rgba(255, 105, 135, 0.08);
+    font-weight: 600;
+    font-size: 1rem;
+    opacity: 0;
+    transform: translateX(-30px);
+    transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition-delay: var(--delay);
+}
+
+.promise-item.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.promise-item:hover {
+    transform: translateX(8px);
+    box-shadow: 0 6px 20px rgba(255, 105, 135, 0.15);
+    border-color: rgba(255, 133, 162, 0.3);
+}
+
+.promise-heart {
+    font-size: 1.4rem;
+    flex-shrink: 0;
+    animation: heartbeat 1.5s ease-in-out infinite;
+    animation-delay: var(--delay);
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.15); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.1); }
+    60% { transform: scale(1); }
+}
+
+/* ============================
+   Forgive Section
+   ============================ */
+.forgive-section {
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 2rem;
+    position: relative;
+    z-index: 2;
+}
+
+.forgive-title {
+    font-family: var(--font-script);
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    color: var(--pink-deep);
+    text-align: center;
+}
+
+.forgive-subtitle {
+    font-size: 1.2rem;
+    color: var(--text-light);
+    margin-top: 0.5rem;
+    margin-bottom: 2.5rem;
+    font-weight: 500;
+}
+
+.buttons-container {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.btn {
+    padding: 1rem 2.2rem;
+    border: none;
+    border-radius: 50px;
+    font-family: var(--font-primary);
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.btn-yes {
+    background: linear-gradient(135deg, var(--pink) 0%, var(--pink-deep) 100%);
+    color: white;
+    box-shadow: 0 6px 25px rgba(255, 85, 128, 0.35);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.btn-yes:hover {
+    transform: scale(1.08) translateY(-3px);
+    box-shadow: 0 10px 35px rgba(255, 85, 128, 0.45);
+}
+
+@keyframes pulse {
+    0%, 100% { box-shadow: 0 6px 25px rgba(255, 85, 128, 0.35); }
+    50% { box-shadow: 0 6px 35px rgba(255, 85, 128, 0.55); }
+}
+
+.btn-thinking {
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: var(--text-dark);
+    border: 2px solid rgba(255, 133, 162, 0.3);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.btn-thinking:hover {
+    transform: scale(1.05) translateY(-3px);
+    border-color: var(--pink);
+    box-shadow: 0 8px 25px rgba(255, 105, 135, 0.2);
+}
+
+.response-message {
+    margin-top: 2rem;
+    font-size: 1.3rem;
+    font-weight: 600;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.6s ease;
+    min-height: 2rem;
+}
+
+.response-message.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ============================
+   Hug Section
+   ============================ */
+.hug-section {
+    padding: 4rem 2rem;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.hug-title {
+    font-family: var(--font-script);
+    font-size: 2.5rem;
+    color: var(--pink-deep);
+    margin-bottom: 1rem;
+}
+
+.hug-counter {
+    font-size: 4rem;
+    font-weight: 700;
+    color: var(--pink-deep);
+    margin-bottom: 1.5rem;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.hug-counter.bump {
+    transform: scale(1.3);
+}
+
+.btn-hug {
+    background: linear-gradient(135deg, var(--peach) 0%, var(--peach-deep) 100%);
+    color: var(--text-dark);
+    box-shadow: 0 6px 25px rgba(255, 176, 136, 0.35);
+}
+
+.btn-hug:hover {
+    transform: scale(1.08) translateY(-3px);
+    box-shadow: 0 10px 35px rgba(255, 176, 136, 0.5);
+}
+
+.hug-explosion {
+    position: relative;
+    height: 60px;
+    pointer-events: none;
+}
+
+.hug-emoji {
+    position: absolute;
+    font-size: 2rem;
+    animation: hugFloat 1.5s ease-out forwards;
+    left: 50%;
+}
+
+@keyframes hugFloat {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, 0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--x)), -80px) scale(0.5) rotate(var(--r));
+    }
+}
+
+/* ============================
+   Footer
+   ============================ */
+.footer {
+    text-align: center;
+    padding: 3rem 2rem;
+    position: relative;
+    z-index: 2;
+    color: var(--text-light);
+    font-weight: 500;
+}
+
+.footer-date {
+    font-size: 0.8rem;
+    margin-top: 0.5rem;
+    opacity: 0.6;
+}
+
+/* ============================
+   Confetti Canvas
+   ============================ */
+#confettiCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 100;
+}
+
+/* ============================
+   Happy State (after forgiveness)
+   ============================ */
+.face-circle.happy .sad-mouth {
+    transform: translateX(-50%) scaleY(1);
+    border-top: none;
+}
+
+.face-circle.happy .tear {
+    display: none;
+}
+
+/* ============================
+   Responsive
+   ============================ */
+@media (max-width: 640px) {
+    .face-circle {
+        width: 110px;
+        height: 110px;
+    }
+
+    .eye {
+        top: 32px;
+        width: 18px;
+        height: 22px;
+    }
+
+    .left-eye { left: 28px; }
+    .right-eye { right: 28px; }
+
+    .sad-mouth {
+        bottom: 22px;
+        width: 28px;
+    }
+
+    .blush {
+        bottom: 25px;
+        width: 18px;
+        height: 12px;
+    }
+
+    .left-blush { left: 14px; }
+    .right-blush { right: 14px; }
+
+    .message-card {
+        padding: 2rem 1.5rem;
+    }
+
+    .reasons-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+
+    .buttons-container {
+        flex-direction: column;
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 380px) {
+    .reasons-grid {
+        grid-template-columns: 1fr;
+    }
+}
